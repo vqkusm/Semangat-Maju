@@ -1,0 +1,6 @@
+{
+  "name": "KasirBangun - Sistem Kasir & Inventaris Toko Bangunan",
+  "description": "Aplikasi kasir (POS) dan manajemen inventaris toko bangunan dengan konversi multi-satuan, harga bertingkat, stok masuk supplier, retur barang, laporan laba rugi, dan integrasi Excel (.xlsx).",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
