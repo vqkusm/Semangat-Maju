@@ -1,19 +1,33 @@
 import React from 'react';
-import { Printer, X } from 'lucide-react';
-import { Transaction } from '../types/pos';
+import { Pencil, Printer, X } from 'lucide-react';
+import { StoreProfile, Transaction } from '../types/pos';
 import { formatDateTimeID, formatNumberID, formatRupiah } from '../utils/formatters';
 
 interface ReceiptModalProps {
   transaction: Transaction | null;
+  storeProfile: StoreProfile;
   onClose: () => void;
+  onOpenStoreSettings?: () => void;
 }
 
-export const ReceiptModal: React.FC<ReceiptModalProps> = ({ transaction, onClose }) => {
+export const ReceiptModal: React.FC<ReceiptModalProps> = ({
+  transaction,
+  storeProfile,
+  onClose,
+  onOpenStoreSettings,
+}) => {
   if (!transaction) return null;
 
   const handlePrint = () => {
     window.print();
   };
+
+  const addressLine = [
+    storeProfile.address.trim(),
+    storeProfile.phone.trim() ? `Telp ${storeProfile.phone.trim()}` : '',
+  ]
+    .filter(Boolean)
+    .join(' · ');
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 p-4 overflow-y-auto">
@@ -43,15 +57,19 @@ export const ReceiptModal: React.FC<ReceiptModalProps> = ({ transaction, onClose
             className="mx-auto max-w-sm rounded-lg border border-slate-200 bg-white p-5 font-mono text-xs text-slate-900"
           >
             <div className="border-b border-dashed border-slate-300 pb-3 text-center">
-              <div className="text-base font-bold tracking-tight">
-                TB. SUMBER MAKMUR
+              <div className="text-base font-bold tracking-tight uppercase">
+                {storeProfile.name}
               </div>
-              <div className="mt-0.5 text-[11px] text-slate-600">
-                Bahan Bangunan · Alat Listrik · Cat & Besi
-              </div>
-              <div className="mt-0.5 text-[11px] text-slate-600">
-                Jl. Raya Kalimalang No. 45 · Telp (021) 864-2190
-              </div>
+              {storeProfile.tagline.trim() && (
+                <div className="mt-0.5 text-[11px] text-slate-600">
+                  {storeProfile.tagline}
+                </div>
+              )}
+              {addressLine && (
+                <div className="mt-0.5 text-[11px] text-slate-600">
+                  {addressLine}
+                </div>
+              )}
             </div>
 
             <div className="space-y-1 border-b border-dashed border-slate-300 py-3 text-[11px]">
@@ -150,30 +168,45 @@ export const ReceiptModal: React.FC<ReceiptModalProps> = ({ transaction, onClose
             </div>
 
             <div className="pt-3 text-center text-[11px] text-slate-500">
-              <div>Terima kasih telah berbelanja di TB. Sumber Makmur.</div>
-              <div className="mt-0.5">
-                Barang yang sudah dibeli dapat diretur sesuai syarat nota.
-              </div>
+              <div>Terima kasih telah berbelanja di {storeProfile.name}.</div>
+              {storeProfile.receiptFooterNote.trim() && (
+                <div className="mt-0.5">{storeProfile.receiptFooterNote}</div>
+              )}
             </div>
           </div>
         </div>
 
-        <div className="no-print flex items-center justify-end gap-3 border-t border-slate-200 px-5 py-4">
-          <button
-            type="button"
-            onClick={onClose}
-            className="rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50"
-          >
-            Tutup
-          </button>
-          <button
-            type="button"
-            onClick={handlePrint}
-            className="inline-flex items-center gap-2 rounded-lg bg-amber-600 px-4 py-2 text-sm font-semibold text-white hover:bg-amber-700"
-          >
-            <Printer className="h-4 w-4" />
-            <span>Cetak Struk</span>
-          </button>
+        <div className="no-print flex flex-wrap items-center justify-between gap-2 border-t border-slate-200 px-5 py-4">
+          {onOpenStoreSettings ? (
+            <button
+              type="button"
+              onClick={onOpenStoreSettings}
+              className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 hover:text-amber-700"
+            >
+              <Pencil className="h-3.5 w-3.5" />
+              <span>Ubah Info Toko</span>
+            </button>
+          ) : (
+            <span />
+          )}
+
+          <div className="flex items-center gap-3">
+            <button
+              type="button"
+              onClick={onClose}
+              className="rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50"
+            >
+              Tutup
+            </button>
+            <button
+              type="button"
+              onClick={handlePrint}
+              className="inline-flex items-center gap-2 rounded-lg bg-amber-600 px-4 py-2 text-sm font-semibold text-white hover:bg-amber-700"
+            >
+              <Printer className="h-4 w-4" />
+              <span>Cetak Struk</span>
+            </button>
+          </div>
         </div>
       </div>
     </div>

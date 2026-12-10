@@ -17,6 +17,7 @@ import {
   ProductCategory,
   SellingUnit,
   StockInRecord,
+  StoreProfile,
   Supplier,
   Transaction,
 } from '../types/pos';
@@ -40,6 +41,7 @@ interface InventoryViewProps {
   suppliers: Supplier[];
   transactions: Transaction[];
   stockIns: StockInRecord[];
+  storeProfile: StoreProfile;
   onSaveProduct: (product: Product, isNew: boolean) => void;
   onDeleteProduct: (productId: string) => void;
   onBulkUpdateProducts: (products: Product[]) => void;
@@ -57,6 +59,7 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
   suppliers,
   transactions,
   stockIns,
+  storeProfile,
   onSaveProduct,
   onDeleteProduct,
   onBulkUpdateProducts,
@@ -506,6 +509,7 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
             type="button"
             onClick={() =>
               exportFullJsonBackup({
+                storeProfile,
                 products,
                 suppliers,
                 transactions,

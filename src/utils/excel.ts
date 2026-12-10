@@ -4,6 +4,7 @@ import {
   ProductCategory,
   SellingUnit,
   StockInRecord,
+  StoreProfile,
   Supplier,
   Transaction,
 } from '../types/pos';
@@ -511,6 +512,7 @@ export function exportFinancialReportToExcel(payload: FinancialReportExportPaylo
 export interface FullBackupData {
   version: number;
   exportedAt: string;
+  storeProfile?: StoreProfile;
   products: Product[];
   suppliers: Supplier[];
   transactions: Transaction[];

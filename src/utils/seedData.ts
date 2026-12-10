@@ -1,11 +1,27 @@
-import { Product, StockInRecord, Supplier, Transaction } from '../types/pos';
+import {
+  Product,
+  StockInRecord,
+  StoreProfile,
+  Supplier,
+  Transaction,
+} from '../types/pos';
 
 export const STORAGE_KEYS = {
   PRODUCTS: 'kasirbangun_products_v1',
   SUPPLIERS: 'kasirbangun_suppliers_v1',
   TRANSACTIONS: 'kasirbangun_transactions_v1',
   STOCK_INS: 'kasirbangun_stockins_v1',
+  STORE_PROFILE: 'kasirbangun_store_profile_v1',
 } as const;
+
+export const INITIAL_STORE_PROFILE: StoreProfile = {
+  name: 'TB. Sumber Makmur',
+  tagline: 'Bahan Bangunan · Alat Listrik · Cat & Besi',
+  address: 'Jl. Raya Kalimalang No. 45',
+  phone: '(021) 864-2190',
+  receiptFooterNote:
+    'Barang yang sudah dibeli dapat diretur sesuai syarat nota.',
+};
 
 export const INITIAL_PRODUCTS: Product[] = [
   {

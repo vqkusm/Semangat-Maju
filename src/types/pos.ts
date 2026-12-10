@@ -129,3 +129,12 @@ export interface CartItem {
   discountType: DiscountType;
   discountValue: number;
 }
+
+export interface StoreProfile {
+  name: string;
+  tagline: string;
+  address: string;
+  phone: string;
+  receiptFooterNote: string;
+}
+

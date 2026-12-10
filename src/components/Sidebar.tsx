@@ -6,10 +6,11 @@ import {
   LayoutDashboard,
   PackagePlus,
   ReceiptText,
+  Settings,
   ShoppingCart,
   X,
 } from 'lucide-react';
-import { NavSection } from '../types/pos';
+import { NavSection, StoreProfile } from '../types/pos';
 
 interface SidebarProps {
   activeSection: NavSection;
@@ -17,6 +18,8 @@ interface SidebarProps {
   lowStockCount: number;
   mobileOpen: boolean;
   onCloseMobile: () => void;
+  storeProfile: StoreProfile;
+  onOpenStoreSettings: () => void;
 }
 
 interface NavItemConfig {
@@ -32,6 +35,8 @@ export const Sidebar: React.FC<SidebarProps> = ({
   lowStockCount,
   mobileOpen,
   onCloseMobile,
+  storeProfile,
+  onOpenStoreSettings,
 }) => {
   const navItems: NavItemConfig[] = [
     {
@@ -94,7 +99,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
             </div>
             <div className="min-w-0">
               <div className="truncate text-base font-bold tracking-tight text-white">
-                TB. Sumber Makmur
+                {storeProfile.name}
               </div>
               <div className="truncate text-xs text-slate-400">
                 Kasir & Inventaris Bangunan
@@ -152,8 +157,20 @@ export const Sidebar: React.FC<SidebarProps> = ({
           })}
         </nav>
 
-        <div className="border-t border-slate-800 p-4">
-          <div className="rounded-lg bg-slate-800/70 px-3.5 py-3 text-xs text-slate-300">
+        <div className="space-y-3 border-t border-slate-800 p-4">
+          <button
+            type="button"
+            onClick={() => {
+              onOpenStoreSettings();
+              onCloseMobile();
+            }}
+            className="flex w-full items-center gap-2.5 rounded-lg border border-slate-700 bg-slate-800/80 px-3.5 py-2.5 text-left text-xs font-semibold text-slate-200 transition-colors hover:border-amber-500/60 hover:bg-slate-800 hover:text-white"
+          >
+            <Settings className="h-4 w-4 shrink-0 text-amber-400" />
+            <span className="truncate">Pengaturan Profil Toko</span>
+          </button>
+
+          <div className="rounded-lg bg-slate-800/50 px-3.5 py-2.5 text-xs text-slate-300">
             <div className="font-semibold text-white">Standar Konversi Aktif</div>
             <div className="mt-1 text-slate-400">1 Kg = 10 Ons · 1 Ons = 100 Gram</div>
             <div className="mt-0.5 text-slate-400">Penyimpanan Lokal Otomatis</div>

@@ -7,12 +7,14 @@ import { ReceiptModal } from './components/ReceiptModal';
 import { ReportsView } from './components/ReportsView';
 import { Sidebar } from './components/Sidebar';
 import { StockInView } from './components/StockInView';
+import { StoreProfileModal } from './components/StoreProfileModal';
 import { TransactionsView } from './components/TransactionsView';
 import {
   NavSection,
   Product,
   ReturnRecord,
   StockInRecord,
+  StoreProfile,
   Supplier,
   Transaction,
   TransactionStatus,
@@ -21,6 +23,7 @@ import { FullBackupData } from './utils/excel';
 import {
   INITIAL_PRODUCTS,
   INITIAL_STOCK_INS,
+  INITIAL_STORE_PROFILE,
   INITIAL_SUPPLIERS,
   INITIAL_TRANSACTIONS,
   loadFromStorage,
@@ -47,12 +50,19 @@ export default function App() {
   const [stockIns, setStockIns] = useState<StockInRecord[]>(() =>
     loadFromStorage<StockInRecord[]>(STORAGE_KEYS.STOCK_INS, INITIAL_STOCK_INS)
   );
+  const [storeProfile, setStoreProfile] = useState<StoreProfile>(() =>
+    loadFromStorage<StoreProfile>(
+      STORAGE_KEYS.STORE_PROFILE,
+      INITIAL_STORE_PROFILE
+    )
+  );
 
   const [preselectedRestockProductId, setPreselectedRestockProductId] =
     useState<string | null>(null);
   const [receiptTransaction, setReceiptTransaction] = useState<Transaction | null>(
     null
   );
+  const [storeSettingsOpen, setStoreSettingsOpen] = useState(false);
 
   // Automatic localStorage persistence
   useEffect(() => {
@@ -70,6 +80,11 @@ export default function App() {
   useEffect(() => {
     saveToStorage(STORAGE_KEYS.STOCK_INS, stockIns);
   }, [stockIns]);
+
+  useEffect(() => {
+    saveToStorage(STORAGE_KEYS.STORE_PROFILE, storeProfile);
+    document.title = `${storeProfile.name} — Sistem Kasir & Inventaris Toko Bangunan`;
+  }, [storeProfile]);
 
   const lowStockCount = useMemo(
     () =>
@@ -222,6 +237,9 @@ export default function App() {
     if (Array.isArray(backup.stockIns)) {
       setStockIns(backup.stockIns);
     }
+    if (backup.storeProfile && backup.storeProfile.name) {
+      setStoreProfile(backup.storeProfile);
+    }
   };
 
   return (
@@ -232,6 +250,8 @@ export default function App() {
         lowStockCount={lowStockCount}
         mobileOpen={mobileMenuOpen}
         onCloseMobile={() => setMobileMenuOpen(false)}
+        storeProfile={storeProfile}
+        onOpenStoreSettings={() => setStoreSettingsOpen(true)}
       />
 
       <div className="flex min-w-0 flex-1 flex-col">
@@ -245,8 +265,8 @@ export default function App() {
             <Menu className="h-4 w-4" />
             <span>Menu</span>
           </button>
-          <span className="text-sm font-bold text-slate-900">
-            TB. Sumber Makmur
+          <span className="truncate px-2 text-sm font-bold text-slate-900">
+            {storeProfile.name}
           </span>
           <button
             type="button"
@@ -282,6 +302,7 @@ export default function App() {
               suppliers={suppliers}
               transactions={transactions}
               stockIns={stockIns}
+              storeProfile={storeProfile}
               onSaveProduct={handleSaveProduct}
               onDeleteProduct={handleDeleteProduct}
               onBulkUpdateProducts={setProducts}
@@ -320,7 +341,16 @@ export default function App() {
 
       <ReceiptModal
         transaction={receiptTransaction}
+        storeProfile={storeProfile}
         onClose={() => setReceiptTransaction(null)}
+        onOpenStoreSettings={() => setStoreSettingsOpen(true)}
+      />
+
+      <StoreProfileModal
+        isOpen={storeSettingsOpen}
+        storeProfile={storeProfile}
+        onClose={() => setStoreSettingsOpen(false)}
+        onSave={setStoreProfile}
       />
     </div>
   );
